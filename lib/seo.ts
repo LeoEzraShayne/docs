@@ -315,7 +315,7 @@ export function pageMetadata({
       type: "website",
       images: [
         {
-          url: "/opengraph-image",
+          url: "/opengraph-image.png",
           width: 1200,
           height: 630,
           alt: "Docs - AIドキュメント生成ツール",
@@ -326,7 +326,7 @@ export function pageMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: ["/opengraph-image"],
+      images: ["/opengraph-image.png"],
     },
   };
 }

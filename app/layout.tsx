@@ -1,17 +1,10 @@
 import type { Metadata } from "next";
-import { Noto_Sans_JP } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/lib/auth";
 import { Footer } from "@/components/footer";
 import { SiteHeader } from "@/components/site-header";
 import { AnalyticsConsent } from "@/components/analytics-consent";
 import { homeDescription, homeTitle, siteName, siteUrl } from "@/lib/seo";
-
-const noto = Noto_Sans_JP({
-  subsets: ["latin"],
-  variable: "--font-noto-sans-jp",
-  weight: ["400", "500", "700"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -36,7 +29,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/opengraph-image",
+        url: "/opengraph-image.png",
         width: 1200,
         height: 630,
         alt: "Docs - AIドキュメント生成ツール",
@@ -47,7 +40,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: homeTitle,
     description: homeDescription,
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 };
 
@@ -58,7 +51,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja">
-      <body className={noto.variable}>
+      <body>
         <AuthProvider>
           <div className="app-shell">
             <SiteHeader />
