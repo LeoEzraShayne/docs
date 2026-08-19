@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const API = "http://localhost:3002";
+const APP = `http://localhost:${process.env.PLAYWRIGHT_PORT ?? "3100"}`;
 
 async function mockAuth(page: Page) {
   await page.route(`${API}/auth/me`, (route) =>
@@ -32,11 +33,11 @@ test("routes each paid plan to its checkout API", async ({ page }) => {
   const requests: string[] = [];
   await page.route(`${API}/billing/checkout/single-document`, (route) => {
     requests.push("single");
-    route.fulfill({ json: { url: "http://localhost:3100/success" } });
+    route.fulfill({ json: { url: `${APP}/success` } });
   });
   await page.route(`${API}/billing/checkout/business-pack`, (route) => {
     requests.push("business");
-    route.fulfill({ json: { url: "http://localhost:3100/success" } });
+    route.fulfill({ json: { url: `${APP}/success` } });
   });
 
   await page.goto("/pricing");

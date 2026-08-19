@@ -3,11 +3,33 @@ import type { DocumentType } from "./types";
 
 export const siteUrl = "https://docs.meritledger.org";
 export const siteName = "Docs";
+export const siteDisplayName = "Docs AIドキュメント生成ツール";
+export const operatorName = "Docs 運営事務局";
+export const supportEmail =
+  process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? "support@docs.meritledger.org";
 
 export const homeTitle =
-  "AIドキュメント生成ツール | 要件定義書・設計書・テスト仕様書を自動作成";
+  "Docs | 要件定義書・設計書・テスト仕様書のAI生成ツール";
 export const homeDescription =
-  "要件定義書、基本設計書、詳細設計書、単体テスト仕様書、結合テスト仕様書をAIで自動生成。日本のシステム開発現場向けに、Excel出力・再生成・履歴管理に対応。";
+  "Docsは、日本のシステム開発向けに要件定義書、基本・詳細設計書、単体・結合テスト仕様書のたたき台をAIで作成するWebサービスです。プレビュー、Excel出力、再生成、履歴管理に対応します。";
+
+export const homeFaq: FaqItem[] = [
+  {
+    question: "Docsとは何ですか？",
+    answer:
+      "Docsは、日本のシステム開発現場向けに、要件定義書、基本設計書、詳細設計書、単体テスト仕様書、結合テスト仕様書のたたき台をAIで作成するWebサービスです。",
+  },
+  {
+    question: "Docsでは何ができますか？",
+    answer:
+      "会議メモや案件情報から文書を生成し、プレビューで確認してExcel出力できます。入力を見直した再生成と、文書ごとの履歴管理にも対応します。",
+  },
+  {
+    question: "Docsは誰に向いていますか？",
+    answer:
+      "受託開発、SI、社内システム開発で、要件定義や設計、テスト仕様の初稿作成とレビュー準備を効率化したい担当者に向いています。生成内容は担当者による確認が必要です。",
+  },
+];
 
 export type FaqItem = {
   question: string;
@@ -277,6 +299,10 @@ export function pageMetadata({
   return {
     title,
     description,
+    robots: {
+      index: true,
+      follow: true,
+    },
     alternates: {
       canonical: path,
     },
@@ -287,11 +313,46 @@ export function pageMetadata({
       siteName,
       locale: "ja_JP",
       type: "website",
+      images: [
+        {
+          url: "/opengraph-image",
+          width: 1200,
+          height: 630,
+          alt: "Docs - AIドキュメント生成ツール",
+        },
+      ],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title,
       description,
+      images: ["/opengraph-image"],
+    },
+  };
+}
+
+export function noIndexMetadata({
+  title,
+  description,
+  path,
+}: {
+  title: string;
+  description: string;
+  path: string;
+}): Metadata {
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: path,
+    },
+    robots: {
+      index: false,
+      follow: false,
+      googleBot: {
+        index: false,
+        follow: false,
+      },
     },
   };
 }
@@ -348,25 +409,80 @@ export function articleJsonLd({
 export const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": `${siteUrl}/#website`,
   name: siteName,
+  alternateName: siteDisplayName,
   url: siteUrl,
   inLanguage: "ja",
   description: homeDescription,
+  publisher: { "@id": `${siteUrl}/#organization` },
+};
+
+export const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${siteUrl}/#organization`,
+  name: operatorName,
+  url: siteUrl,
+  email: supportEmail,
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer support",
+    email: supportEmail,
+    availableLanguage: ["ja"],
+    url: absoluteUrl("/contact"),
+  },
 };
 
 export const softwareApplicationJsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
+  "@id": `${siteUrl}/#software-application`,
   name: "Docs",
+  alternateName: siteDisplayName,
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",
   url: siteUrl,
   inLanguage: "ja",
   description: homeDescription,
-  offers: {
-    "@type": "Offer",
-    price: "980",
-    priceCurrency: "JPY",
-    availability: "https://schema.org/InStock",
+  isAccessibleForFree: true,
+  browserRequirements: "最新の主要Webブラウザとインターネット接続",
+  featureList: [
+    "要件定義書・設計書・テスト仕様書のAI生成",
+    "生成前のプレビュー",
+    "Excel出力",
+    "再生成",
+    "文書履歴管理",
+  ],
+  audience: {
+    "@type": "Audience",
+    audienceType: "日本の受託開発、SI、社内システム開発の担当者",
   },
+  provider: { "@id": `${siteUrl}/#organization` },
+  offers: [
+    {
+      "@type": "Offer",
+      name: "Free",
+      price: "0",
+      priceCurrency: "JPY",
+      availability: "https://schema.org/InStock",
+      url: absoluteUrl("/pricing"),
+    },
+    {
+      "@type": "Offer",
+      name: "Docs Single",
+      price: "980",
+      priceCurrency: "JPY",
+      availability: "https://schema.org/InStock",
+      url: absoluteUrl("/pricing"),
+    },
+    {
+      "@type": "Offer",
+      name: "Business Pack",
+      price: "66640",
+      priceCurrency: "JPY",
+      availability: "https://schema.org/InStock",
+      url: absoluteUrl("/pricing"),
+    },
+  ],
 };

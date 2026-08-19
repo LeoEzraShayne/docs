@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
 import { Card } from "@/components/card";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "利用規約",
+  description:
+    "Docsの利用条件、禁止事項、生成物の確認責任、購入と解約に関する利用規約です。",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

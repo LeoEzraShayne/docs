@@ -1,8 +1,17 @@
+import type { Metadata } from "next";
 import { Card } from "@/components/card";
+import { pageMetadata } from "@/lib/seo";
 
 const supportEmail =
   process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? "support@docs.meritledger.org";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://docs.meritledger.org";
+
+export const metadata: Metadata = pageMetadata({
+  title: "特定商取引法に基づく表記",
+  description:
+    "Docsの運営者、連絡先、サービス内容、販売価格、支払方法、提供時期、返品・キャンセル条件を掲載しています。",
+  path: "/specified-commercial-transaction",
+});
 
 export default function SpecifiedCommercialTransactionPage() {
   return (

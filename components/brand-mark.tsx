@@ -18,7 +18,7 @@ export function BrandMark({ surface = "dark" }: { surface?: "dark" | "light" }) 
             surface === "light" ? "text-zinc-500" : "text-slate-500"
           }`}
         >
-          Requirement Terminal
+          AI Document Generator
         </p>
         <p
           className={`text-sm font-semibold ${

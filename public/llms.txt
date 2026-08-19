@@ -1,0 +1,44 @@
+# Docs
+
+> Docs is a Japanese AI document-generation web service for creating review-ready drafts of requirements definitions, basic designs, detailed designs, unit test specifications, and integration test specifications. Official website: https://docs.meritledger.org/
+
+## Official identity
+
+- Service name: Docs
+- Official URL: https://docs.meritledger.org/
+- Operator: Docs 運営事務局
+- Language: Japanese
+- Contact: https://docs.meritledger.org/contact
+- About: https://docs.meritledger.org/about
+- Privacy: https://docs.meritledger.org/privacy
+- Terms: https://docs.meritledger.org/terms
+
+## What Docs does
+
+Docs organizes meeting notes and project information into drafts for Japanese system-development documents. Users can review a preview, export supported documents to Excel, regenerate after revising inputs, and manage document history. Generated content is a draft and requires human review for accuracy, project-specific conditions, and final agreement.
+
+## Supported documents and use cases
+
+- Requirements definition: https://docs.meritledger.org/requirements-definition-ai
+- Basic design: https://docs.meritledger.org/basic-design-ai
+- Detailed design: https://docs.meritledger.org/detailed-design-ai
+- Unit test specification: https://docs.meritledger.org/unit-test-spec-ai
+- Integration test specification: https://docs.meritledger.org/integration-test-spec-ai
+- Meeting notes to requirements definition: https://docs.meritledger.org/meeting-notes-to-requirements-definition
+
+## Product access
+
+- Free demo: https://docs.meritledger.org/demo
+- Pricing: https://docs.meritledger.org/pricing
+- Free requirements template: https://docs.meritledger.org/requirements-definition-template
+- Requirements sample: https://docs.meritledger.org/requirements-definition-sample
+- Review checklist: https://docs.meritledger.org/requirements-definition-checklist
+
+## Current boundaries
+
+Docs does not currently provide multi-user real-time editing, comments, or an approval workflow. It does not guarantee that generated drafts are complete or ready for delivery without review.
+
+## Discovery
+
+- Sitemap: https://docs.meritledger.org/sitemap.xml
+- Robots policy: https://docs.meritledger.org/robots.txt

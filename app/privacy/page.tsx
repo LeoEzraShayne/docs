@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
 import { Card } from "@/components/card";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "プライバシーポリシー",
+  description:
+    "Docsが取り扱う情報、利用する第三者サービス、アクセス解析の同意管理、データ削除依頼について説明します。",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

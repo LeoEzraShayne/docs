@@ -1,9 +1,18 @@
+import type { Metadata } from "next";
 import { Card } from "@/components/card";
+import { pageMetadata } from "@/lib/seo";
 
 const supportEmail =
   process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? "support@docs.meritledger.org";
 const contactEmail =
   process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "contact@docs.meritledger.org";
+
+export const metadata: Metadata = pageMetadata({
+  title: "お問い合わせ",
+  description:
+    "Docsのサービス仕様、請求、返金、障害、法人導入に関する公式問い合わせ窓口です。",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
@@ -19,11 +28,21 @@ export default function ContactPage() {
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           <div className="rounded-xl border border-slate-800 bg-slate-950/50 p-5">
             <p className="text-sm font-semibold text-slate-100">サポート</p>
-            <p className="mt-2 text-sm text-slate-400">{supportEmail}</p>
+            <a
+              className="mt-2 block text-sm text-amber-200 hover:text-amber-100"
+              href={`mailto:${supportEmail}`}
+            >
+              {supportEmail}
+            </a>
           </div>
           <div className="rounded-xl border border-slate-800 bg-slate-950/50 p-5">
             <p className="text-sm font-semibold text-slate-100">総合窓口</p>
-            <p className="mt-2 text-sm text-slate-400">{contactEmail}</p>
+            <a
+              className="mt-2 block text-sm text-amber-200 hover:text-amber-100"
+              href={`mailto:${contactEmail}`}
+            >
+              {contactEmail}
+            </a>
           </div>
         </div>
       </Card>

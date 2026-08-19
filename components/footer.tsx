@@ -12,7 +12,7 @@ export function Footer() {
         <div>
           <p className="font-semibold tracking-[0.24em] text-amber-300">DOCS</p>
           <p className="mt-1 text-slate-500">
-            要件定義書・設計書・テスト仕様書をAIで整理し、Excel出力へ。
+            日本のシステム開発向けAIドキュメント生成ツール。
           </p>
         </div>
         <div className="grid gap-6 md:grid-cols-[1.5fr_1fr_1fr]">
@@ -55,6 +55,7 @@ export function Footer() {
               <Link href="/terms">利用規約</Link>
               <Link href="/privacy">プライバシーポリシー</Link>
               <Link href="/specified-commercial-transaction">特定商取引法</Link>
+              <Link href="/about">Docsについて</Link>
               <Link href="/contact">お問い合わせ</Link>
               <CookieSettingsButton />
             </div>

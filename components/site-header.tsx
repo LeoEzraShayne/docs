@@ -9,6 +9,7 @@ import { BrandMark } from "./brand-mark";
 
 const links = [
   { href: "/", label: "概要" },
+  { href: "/about", label: "Docsについて" },
   { href: "/pricing", label: "料金" },
   { href: "/demo", label: "デモ" },
   { href: "/contact", label: "お問い合わせ" },
@@ -29,7 +30,7 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
         <BrandMark />
 
-        <nav className="hidden items-center gap-5 text-sm text-slate-400 md:flex">
+        <nav className="hidden items-center gap-4 text-sm text-slate-400 md:flex">
           {links.map((link) => {
             const active = pathname === link.href;
             return (

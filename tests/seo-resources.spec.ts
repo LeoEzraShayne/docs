@@ -23,6 +23,144 @@ const resources = [
   },
 ];
 
+test("home exposes one crawlable product identity with matching structured data", async ({
+  page,
+  request,
+}) => {
+  const response = await request.get("/");
+  expect(response.ok()).toBeTruthy();
+  const html = await response.text();
+  expect(html).toContain("Docsは、日本のシステム開発現場向けに");
+  expect(html).toContain("docs.meritledger.org");
+
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Docs");
+  await expect(page).toHaveTitle(
+    "Docs | 要件定義書・設計書・テスト仕様書のAI生成ツール",
+  );
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    "https://docs.meritledger.org",
+  );
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    "content",
+    /\/opengraph-image/,
+  );
+
+  const jsonLd = await page
+    .locator('script[type="application/ld+json"]')
+    .evaluateAll((nodes) => nodes.map((node) => JSON.parse(node.textContent ?? "{}")));
+  expect(jsonLd.map((item) => item["@type"])).toEqual([
+    "WebSite",
+    "Organization",
+    "SoftwareApplication",
+    "FAQPage",
+  ]);
+  const application = jsonLd.find((item) => item["@type"] === "SoftwareApplication");
+  expect(application.offers).toHaveLength(3);
+  expect(application).not.toHaveProperty("aggregateRating");
+});
+
+test("identity and legal pages have self-referencing canonical metadata", async ({
+  page,
+}) => {
+  const pages = [
+    "/about",
+    "/contact",
+    "/privacy",
+    "/terms",
+    "/specified-commercial-transaction",
+    "/demo",
+  ];
+
+  for (const path of pages) {
+    await page.goto(path);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      `https://docs.meritledger.org${path}`,
+    );
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      "content",
+      /.+/,
+    );
+  }
+});
+
+test("robots separates search discovery from model training", async ({ request }) => {
+  const response = await request.get("/robots.txt");
+  expect(response.ok()).toBeTruthy();
+  const robots = await response.text();
+
+  for (const agent of [
+    "OAI-SearchBot",
+    "Claude-SearchBot",
+    "Claude-User",
+    "PerplexityBot",
+    "Perplexity-User",
+    "Googlebot",
+    "Bingbot",
+  ]) {
+    expect(robots).toContain(`User-Agent: ${agent}`);
+  }
+  for (const agent of ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended"]) {
+    expect(robots).toContain(`User-Agent: ${agent}`);
+  }
+  expect(robots).toContain("Sitemap: https://docs.meritledger.org/sitemap.xml");
+  expect(robots).toContain("Host: https://docs.meritledger.org");
+});
+
+test("protected and transaction pages are noindex with self canonicals", async ({
+  page,
+}) => {
+  for (const path of ["/login", "/app", "/account", "/success"]) {
+    await page.goto(path);
+    await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute(
+      "content",
+      /noindex/,
+    );
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      `https://docs.meritledger.org${path}`,
+    );
+  }
+});
+
+test("unknown URLs return a clean noindex 404 without a home canonical", async ({
+  page,
+}) => {
+  const response = await page.goto("/does-not-exist-seo-check");
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole("heading", { name: "ページが見つかりません" })).toBeVisible();
+  await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute(
+    "content",
+    /noindex/,
+  );
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+});
+
+test("llms.txt is a factual navigation aid", async ({ request }) => {
+  const response = await request.get("/llms.txt");
+  expect(response.ok()).toBeTruthy();
+  expect(response.headers()["content-type"]).toContain("text/plain");
+  const body = await response.text();
+  expect(body).toContain("# Docs");
+  expect(body).toContain("Official URL: https://docs.meritledger.org/");
+  expect(body).toContain("requires human review");
+  expect(body).toContain("https://docs.meritledger.org/sitemap.xml");
+});
+
+test("mobile home keeps the official identity and primary actions visible", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByRole("link", { name: "デモで試す" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Docsが向いているケース" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Docsについて" }).last()).toBeVisible();
+});
+
 for (const resource of resources) {
   test(`${resource.path} has unique SEO metadata and conversion links`, async ({
     page,
@@ -60,9 +198,19 @@ test("sitemap exposes resources but not protected routes", async ({ request }) =
   for (const resource of resources) {
     expect(xml).toContain(`https://docs.meritledger.org${resource.path}`);
   }
+  for (const publicPage of [
+    "/about",
+    "/contact",
+    "/privacy",
+    "/terms",
+    "/specified-commercial-transaction",
+  ]) {
+    expect(xml).toContain(`https://docs.meritledger.org${publicPage}`);
+  }
   expect(xml).not.toContain("https://docs.meritledger.org/app");
   expect(xml).not.toContain("https://docs.meritledger.org/account");
   expect(xml).not.toContain("https://docs.meritledger.org/success");
+  expect(xml).not.toContain("https://docs.meritledger.org/login");
 });
 
 test("legacy template guide permanently redirects", async ({ request }) => {

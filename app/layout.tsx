@@ -15,6 +15,10 @@ const noto = Noto_Sans_JP({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  applicationName: siteName,
+  category: "business",
+  creator: "Docs 運営事務局",
+  publisher: "Docs 運営事務局",
   title: {
     default: homeTitle,
     template: `%s | ${siteName}`,
@@ -30,15 +34,20 @@ export const metadata: Metadata = {
     siteName,
     locale: "ja_JP",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Docs - AIドキュメント生成ツール",
+      },
+    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: homeTitle,
     description: homeDescription,
-  },
-  robots: {
-    index: true,
-    follow: true,
+    images: ["/opengraph-image"],
   },
 };
 
